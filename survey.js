@@ -5,7 +5,7 @@
  * Progress is kept in localStorage so a reload resumes where the respondent left off. */
 (() => {
   'use strict';
-  const VERSION = '1106v56';
+  const VERSION = '1120v57';
   const STORE = 'shadewalk_survey_' + VERSION;
   const DONE = 'shadewalk_survey_done';       // 本设备已完成标记:不随版本号变化,问卷更新后也不能重复作答
   const REVIEW = 'shadewalk_survey_review';   // 提交后的只读答案快照(同样不随版本号变化)
@@ -99,7 +99,7 @@
     mMin: { en: (x) => `${x} min`, zh: (x) => `${x} 分钟` },
     mExtra: { en: (m, p) => `+${m} m (+${p}%)`, zh: (m, p) => `+${m} 米（+${p}%）` },
     vsA: { en: 'vs. Route A', zh: '较路线 A' },
-    unitMin: { en: ' min', zh: ' 分钟' }, unitM: { en: ' m', zh: ' 米' }, unitPP: { en: ' pp', zh: ' 个百分点' },
+    unitMin: { en: ' min', zh: ' 分钟' }, unitM: { en: ' m', zh: ' 米' }, unitPP: { en: ' percentage points', zh: ' 个百分点' },
     shaded: { en: 'shaded', zh: '有遮荫' },
     sunny: { en: 'in the sun', zh: '暴晒' },
     shadedStretch: { en: 'Shaded stretch (2 pm)', zh: '遮荫路段（下午 2 点）' },
@@ -149,7 +149,7 @@
     q9Time: { en: 'Walking time', zh: '步行时间' },
     q9DetourRate: { en: 'Detour rate', zh: '绕行率' },
     q9Shortest: { en: 'shortest route', zh: '最短路线' },
-    q9vsShort: { en: (d) => `${d} vs. shortest`, zh: (d) => `较最短路线 ${d}` },
+    q9vsShort: { en: (d) => `${d} vs. shortest`, zh: (d) => `较最短路线 ${d}` },   // 1120v57:vs. shortest 不拆行
     q9Bars: { en: ['Detour', 'In the sun', 'Longest in sun', 'Length'], zh: ['绕行', '暴晒', '最长连续暴晒', '总长度'] },
 
     sending: { en: 'Submitting your answers…', zh: '正在提交答案……' },
@@ -631,7 +631,7 @@
       const rows = [
         [tr('q9Detour'), m.extra > 0 ? `+${fmt(m.extra)} m` : `0 m · ${tr('q9Shortest')}`],
         [tr('q9Sun'), `${fmt(m.sun)} m`, sunDelta ? tr('q9vsShort', `${sunDelta > 0 ? '+' : '−'}${fmt(Math.abs(sunDelta))} m`) : ''],
-        [tr('q9Shade'), `${m.sigma}%`, shDelta ? tr('q9vsShort', `${shDelta > 0 ? '+' : '−'}${Math.abs(shDelta)}${S.lang === 'zh' ? ' 个百分点' : ' pp'}`) : ''],
+        [tr('q9Shade'), `${m.sigma}%`, shDelta ? tr('q9vsShort', `${shDelta > 0 ? '+' : '−'}${Math.abs(shDelta)}${tr('unitPP')}`) : ''],
         [tr('q9DetourRate'), `+${m.extra_pct}%`, m.extra > 0 ? '' : tr('q9Shortest')],
       ];
       panel.replaceChildren(el('h3', {}, tr('q9Option', k)),
