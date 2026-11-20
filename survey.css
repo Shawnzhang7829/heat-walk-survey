@@ -143,6 +143,7 @@ ul.plain li { margin: 4px 0; }
 .panel .row { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-bottom: 1px dashed var(--line); }
 .panel .row:last-child { border-bottom: 0; }
 .panel .row .v { font-weight: 650; font-variant-numeric: tabular-nums; text-align: right; }
+.panel .row > span:first-child { white-space: nowrap; }   /* 1120v57:左侧指标名不折行,"percentage points" 变化量在右侧换行 */
 .delta { font-size: 13px; color: var(--muted); font-weight: 500; }
 
 /* footer */
