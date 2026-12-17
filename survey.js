@@ -5,13 +5,14 @@
  * Progress is kept in localStorage so a reload resumes where the respondent left off. */
 (() => {
   'use strict';
-  const VERSION = '1120v57';
+  const VERSION = '1217v58';
   const STORE = 'shadewalk_survey_' + VERSION;
   const DONE = 'shadewalk_survey_done';       // 本设备已完成标记:不随版本号变化,问卷更新后也不能重复作答
   const REVIEW = 'shadewalk_survey_review';   // 提交后的只读答案快照(同样不随版本号变化)
   const CFG = window.SURVEY_CONFIG || {};                 // config.js:提交地址(Google Apps Script Web App)与联系方式
   const API = CFG.submitUrl || '';
-  const CONTACT = CFG.contact || { en: '', zh: '' };   // optional researcher contact / ethics line shown on the intro screen
+  const CONTACT = CFG.contact || { en: '', zh: '' };
+  const ETHICS = CFG.ethics || { en: '', zh: '' };     // ethics approval line (committee + Ref Code) shown on the intro screen, above the contact line   // optional researcher contact / ethics line shown on the intro screen
 
   const I18N = {
     brand: { en: 'Walking in the shade', zh: '炎热天气下的步行' },
@@ -447,6 +448,7 @@
       el('div', { class: 'consent' }, el('p', { class: 'chead' }, tr('consent')),
         el('ol', {}, ...tr('consentItems').map((x) => el('li', {}, x))),
         el('p', { class: 'note' }, el('a', { href: tr('pisHref'), target: '_blank', rel: 'noopener' }, tr('pisLink')))),
+      ETHICS[S.lang] ? el('p', { class: 'note' }, ETHICS[S.lang]) : null,
       CONTACT[S.lang] ? el('p', { class: 'note' }, CONTACT[S.lang]) : null,
       S._resumed ? el('p', { class: 'note' }, tr('resumed')) : null);
   }
